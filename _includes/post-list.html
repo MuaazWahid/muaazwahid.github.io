@@ -10,4 +10,14 @@
     {% if post.description %}<p class="post-desc">{{ post.description | escape }}</p>{% endif %}
   </a></li>
 {% endfor %}
+{% if include.more_url %}
+<li>
+  <a class="more-posts" href="{{ include.more_url | relative_url }}">
+    <span>View all {{ include.more_count }} posts</span>
+    <span class="more-posts-arrow" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </span>
+  </a>
+</li>
+{% endif %}
 </ol>

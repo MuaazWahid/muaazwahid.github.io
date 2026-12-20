@@ -38,15 +38,18 @@ layout: default
 </section>
 <section id="posts" class="section" aria-labelledby="posts-title">
   <div class="section-head">
-    <h2 id="posts-title">Posts &amp; work</h2>
-    {% if site.posts.size > 5 %}<a class="section-link" href="{{ '/posts/' | relative_url }}">All posts <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>{% endif %}
+    <h2 id="posts-title">Work</h2>
   </div>
   <p class="section-intro">Notes, projects, and things worth sharing.</p>
   {% if site.posts.size > 0 %}
     {% assign featured = site.posts | where: 'featured', true %}
     {% assign regular = site.posts | where_exp: 'post', 'post.featured != true' %}
     {% assign selected = featured | concat: regular | slice: 0, 5 %}
-    {% include post-list.html posts=selected %}
+    {% if site.posts.size > 5 %}
+      {% include post-list.html posts=selected more_url='/posts/' more_count=site.posts.size %}
+    {% else %}
+      {% include post-list.html posts=selected %}
+    {% endif %}
   {% else %}
     <div class="empty" data-reveal>
       <span class="empty-icon" aria-hidden="true">
